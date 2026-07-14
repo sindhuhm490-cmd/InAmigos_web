@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenRoots Foundation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ── CSS Custom Properties ── */
+    :root {
+      --color-primary: #2d6a4f;
+      --color-light: #52b788;
+      --color-accent: #f77f00;
+      --color-bg-light: #f0f4f0;
+      --color-bg-dark: #1b4332;
+      --color-text-dark: #212529;
+      --color-text-light: #ffffff;
+
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+
+      --container-max: 1100px;
+      --section-pad-v: 80px;
+    }
+
+    /* ── Reset ── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ── Base Typography ── */
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--color-text-dark);
+      background-color: var(--color-bg-light);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: var(--font-heading);
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ── Container ── */
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: var(--color-bg-dark);
+    }
+
+    .nav-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--color-text-light);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-logo span {
+      color: var(--color-light);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--color-text-light);
+      font-size: 0.95rem;
+      font-weight: 500;
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      opacity: 1;
+      color: var(--color-light);
+    }
+
+    .nav-links .nav-cta {
+      background-color: var(--color-accent);
+      color: var(--color-text-light);
+      padding: 8px 20px;
+      border-radius: 4px;
+      opacity: 1;
+      font-weight: 600;
+      transition: background-color 0.2s;
+    }
+
+    .nav-links .nav-cta:hover {
+      background-color: #e06f00;
+      color: var(--color-text-light);
+    }
+
+    /* Hamburger button */
+    .nav-hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.6rem;
+      color: var(--color-text-light);
+      line-height: 1;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+
+    .nav-hamburger:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Mobile nav dropdown */
+    .nav-mobile {
+      display: none;
+      flex-direction: column;
+      background-color: var(--color-bg-dark);
+      padding: 12px 24px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-mobile.open {
+      display: flex;
+    }
+
+    .nav-mobile a {
+      color: var(--color-text-light);
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      opacity: 0.85;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .nav-mobile a:last-child {
+      border-bottom: none;
+    }
+
+    .nav-mobile a:hover,
+    .nav-mobile a.active {
+      opacity: 1;
+      color: var(--color-light);
+    }
+
+    /* ── Responsive — mobile nav ── */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-hamburger {
+        display: block;
+      }
+    }
+
+    /* ── Offset for fixed nav ── */
+    section {
+      scroll-margin-top: 64px;
+    }
+
+    /* ── Hero Section ── */
+    .hero {
+      min-height: 100vh;
+      padding-top: 64px;
+      /* offset for fixed nav */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(160deg, var(--color-bg-dark) 0%, var(--color-primary) 60%, var(--color-light) 100%);
+      color: var(--color-text-light);
+    }
+
+    .hero-content {
+      max-width: 720px;
+      padding: 0 24px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-content p {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      opacity: 0.9;
+      max-width: 560px;
+      margin: 0 auto 2.25rem;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+      border: 2px solid transparent;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: var(--color-text-light);
+    }
+
+    .btn-primary:hover {
+      background-color: #e06f00;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--color-text-light);
+      border-color: var(--color-text-light);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* ── Mission Intro ── */
+    .mission-intro {
+      background-color: var(--color-bg-light);
+      padding: var(--section-pad-v) 0 48px;
+      text-align: center;
+    }
+
+    .mission-intro p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: var(--color-text-dark);
+    }
+
+    /* ── Program Highlights ── */
+    .program-highlights {
+      background-color: var(--color-bg-light);
+      padding: 0 0 var(--section-pad-v);
+    }
+
+    .program-highlights h2 {
+      text-align: center;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--color-primary);
+      margin-bottom: 2.5rem;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .highlight-card {
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .highlight-card .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      line-height: 1;
+    }
+
+    .highlight-card h3 {
+      font-size: 1.1rem;
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .highlight-card p {
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* Tablet: 2 columns */
+    @media (max-width: 1024px) {
+      .highlights-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Mobile: 1 column */
+    @media (max-width: 768px) {
+      .mission-intro {
+        padding: 48px 0 32px;
+      }
+
+      .program-highlights {
+        padding: 0 0 48px;
+      }
+
+      .highlights-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── Programs Section ── */
+    #programs {
+      background-color: var(--color-bg-light);
+      padding: var(--section-pad-v) 0;
+    }
+
+    #programs .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    #programs .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    #programs .section-header p {
+      font-size: 1rem;
+      color: #666;
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+    }
+
+    .program-card {
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 2rem 1.75rem;
+      border-left: 5px solid var(--color-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+
+    .program-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.11);
+    }
+
+    .program-card .program-icon {
+      font-size: 2.25rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .program-card-body h3 {
+      font-size: 1.15rem;
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .program-card-body p {
+      font-size: 0.925rem;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      #programs {
+        padding: 48px 0;
+      }
+
+      .programs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── About Section ── */
+    #about {
+      background-color: #ffffff;
+      padding: var(--section-pad-v) 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: #666;
+      margin-bottom: 3rem;
+    }
+
+    /* Story / Mission / Vision */
+    .about-story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 4rem;
+    }
+
+    .about-story-text h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+    }
+
+    .about-story-text p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #444;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-story-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-story-text strong {
+      color: var(--color-primary);
+    }
+
+    .about-story-image {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-light) 100%);
+      border-radius: 12px;
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    /* Core Values */
+    .about-values {
+      margin-bottom: 4rem;
+    }
+
+    .about-values h2 {
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .about-values .section-subtitle {
+      text-align: center;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .value-card {
+      background-color: var(--color-bg-light);
+      border-radius: 8px;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      border-top: 4px solid var(--color-primary);
+    }
+
+    .value-card .value-icon {
+      font-size: 2.25rem;
+      margin-bottom: 0.75rem;
+      line-height: 1;
+    }
+
+    .value-card h3 {
+      font-size: 1rem;
+      color: var(--color-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .value-card p {
+      font-size: 0.875rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* Team */
+    .about-team h2 {
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .about-team .section-subtitle {
+      text-align: center;
+    }
+
+    .team-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+
+    .team-card {
+      background-color: var(--color-bg-light);
+      border-radius: 10px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      flex: 1 1 200px;
+      max-width: 240px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .team-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .team-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-light));
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.25rem;
+    }
+
+    .team-card h4 {
+      font-size: 1rem;
+      color: var(--color-text-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .team-card p {
+      font-size: 0.85rem;
+      color: var(--color-primary);
+      font-weight: 500;
+    }
+
+    /* About responsive */
+    @media (max-width: 1024px) {
+      .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      #about {
+        padding: 48px 0;
+      }
+
+      .about-story {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .about-story-image {
+        min-height: 200px;
+      }
+
+      .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-values,
+      .about-team {
+        margin-bottom: 3rem;
+      }
+
+      .team-card {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── Impact Section ── */
+    #impact {
+      background-color: #ffffff;
+      padding: var(--section-pad-v) 0;
+    }
+
+    #impact .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    #impact .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    #impact .section-header p {
+      font-size: 1rem;
+      color: #666;
+    }
+
+    /* Stats bar */
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, var(--color-bg-dark) 0%, var(--color-primary) 100%);
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .stat-item {
+      text-align: center;
+      color: var(--color-text-light);
+      flex: 1 1 180px;
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: var(--color-light);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      font-weight: 500;
+      opacity: 0.9;
+      letter-spacing: 0.5px;
+    }
+
+    /* Gallery */
+    .gallery-heading {
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      color: var(--color-primary);
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .gallery-item {
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      min-height: 200px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .gallery-placeholder {
+      position: absolute;
+      inset: 0;
+    }
+
+    .gallery-item:nth-child(1) .gallery-placeholder {
+      background-color: #2d6a4f;
+    }
+
+    .gallery-item:nth-child(2) .gallery-placeholder {
+      background-color: #40916c;
+    }
+
+    .gallery-item:nth-child(3) .gallery-placeholder {
+      background-color: #52b788;
+    }
+
+    .gallery-item:nth-child(4) .gallery-placeholder {
+      background-color: #1b4332;
+    }
+
+    .gallery-item:nth-child(5) .gallery-placeholder {
+      background-color: #74c69d;
+    }
+
+    .gallery-item:nth-child(6) .gallery-placeholder {
+      background-color: #095d2e;
+    }
+
+    .gallery-caption {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(0, 0, 0, 0.45);
+      color: var(--color-text-light);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 1024px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      #impact {
+        padding: 48px 0;
+      }
+
+      .stats-bar {
+        gap: 1.5rem;
+        padding: 2rem 1.5rem;
+        margin-bottom: 3rem;
+      }
+
+      .stat-item {
+        flex: 1 1 130px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── Donate Section ── */
+    #donate {
+      background-color: var(--color-bg-dark);
+      padding: var(--section-pad-v) 0;
+      color: var(--color-text-light);
+      text-align: center;
+    }
+
+    #donate h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--color-light);
+      margin-bottom: 0.75rem;
+    }
+
+    #donate .donate-sub {
+      font-size: 1.05rem;
+      opacity: 0.85;
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    /* Two-column layout: tiers + form */
+    .donate-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      text-align: left;
+      margin-bottom: 0;
+    }
+
+    .donate-tiers {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .donate-tier {
+      background-color: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.2s, border-color 0.2s;
+    }
+
+    .donate-tier:hover,
+    .donate-tier.selected {
+      background-color: rgba(255, 255, 255, 0.14);
+      border-color: var(--color-light);
+      transform: translateY(-2px);
+    }
+
+    .donate-tier .tier-amount {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-light);
+      margin-bottom: 0.25rem;
+    }
+
+    .donate-tier h3 {
+      font-size: 1rem;
+      color: var(--color-text-light);
+      margin-bottom: 0.25rem;
+    }
+
+    .donate-tier p {
+      font-size: 0.875rem;
+      opacity: 0.75;
+      line-height: 1.5;
+    }
+
+    .donate-note {
+      font-size: 0.875rem;
+      opacity: 0.6;
+      margin-top: 1rem;
+    }
+
+    /* Donate form */
+    .donate-form-wrap {
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .donate-form h3,
+    .volunteer-form h3 {
+      font-size: 1.25rem;
+      color: var(--color-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .donate-form .form-group label {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .donate-form .form-group input,
+    .donate-form .form-group textarea {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: var(--color-text-light);
+    }
+
+    .donate-form .form-group input::placeholder,
+    .donate-form .form-group textarea::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .donate-form .form-group input:focus,
+    .donate-form .form-group textarea:focus {
+      border-color: var(--color-light);
+      box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.2);
+    }
+
+    .donate-form textarea {
+      min-height: 90px;
+    }
+
+    /* Confirmation cards */
+    .donate-confirm,
+    .volunteer-confirm {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .confirm-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      line-height: 1;
+    }
+
+    .donate-confirm h3,
+    .volunteer-confirm h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+      color: var(--color-light);
+    }
+
+    .donate-confirm p,
+    .volunteer-confirm p {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      line-height: 1.7;
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 1024px) {
+      .donate-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .donate-tiers {
+        gap: 1rem;
+      }
+    }
+
+    /* ── Volunteer / Join Us Section ── */
+    #volunteer {
+      background-color: var(--color-bg-light);
+      padding: var(--section-pad-v) 0;
+    }
+
+    #volunteer .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    #volunteer .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    #volunteer .section-header p {
+      font-size: 1rem;
+      color: #666;
+    }
+
+    /* Two-column layout: role cards + form */
+    .volunteer-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .volunteer-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .volunteer-role {
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+      border-top: 4px solid var(--color-light);
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .volunteer-role:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.11);
+    }
+
+    .volunteer-role .role-icon {
+      font-size: 2rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .volunteer-role h3 {
+      font-size: 1rem;
+      color: var(--color-primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .volunteer-role p {
+      font-size: 0.875rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* Volunteer form */
+    .volunteer-form-wrap {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .volunteer-form h3 {
+      color: var(--color-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .volunteer-form select {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      padding: 10px 14px;
+      border: 1.5px solid #c8d8c8;
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: var(--color-text-dark);
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23555' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+    }
+
+    .volunteer-form select:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+    }
+
+    .volunteer-confirm h3 {
+      color: var(--color-primary);
+    }
+
+    .volunteer-confirm p {
+      color: #444;
+      opacity: 1;
+    }
+
+    .volunteer-cta {
+      text-align: center;
+    }
+
+    @media (max-width: 1024px) {
+      .volunteer-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .volunteer-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .volunteer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── Contact Section ── */
+    #contact {
+      background-color: var(--color-bg-light);
+      padding: var(--section-pad-v) 0;
+    }
+
+    #contact .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    #contact .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    #contact .section-header p {
+      font-size: 1rem;
+      color: #666;
+    }
+
+    .contact-layout {
+      display: flex;
+      gap: 3rem;
+      align-items: flex-start;
+    }
+
+    /* Form side */
+    .contact-form-wrap {
+      flex: 1 1 55%;
+    }
+
+    .contact-form-wrap h3 {
+      font-size: 1.3rem;
+      color: var(--color-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-text-dark);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      padding: 10px 14px;
+      border: 1.5px solid #c8d8c8;
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: var(--color-text-dark);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .contact-form .btn-submit {
+      align-self: flex-start;
+      background-color: var(--color-accent);
+      color: var(--color-text-light);
+      border: none;
+      padding: 12px 32px;
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .contact-form .btn-submit:hover {
+      background-color: #e06f00;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Info side */
+    .contact-info-wrap {
+      flex: 1 1 40%;
+    }
+
+    .contact-info-wrap h3 {
+      font-size: 1.3rem;
+      color: var(--color-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-details {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-details li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .contact-details .detail-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .contact-social h4 {
+      font-size: 1rem;
+      color: var(--color-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--color-primary);
+      color: var(--color-text-light);
+      font-size: 1.2rem;
+      transition: background-color 0.2s, transform 0.15s;
+      text-decoration: none;
+    }
+
+    .social-link:hover {
+      background-color: var(--color-light);
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 768px) {
+      #contact {
+        padding: 48px 0;
+      }
+
+      .contact-layout {
+        flex-direction: column;
+        gap: 2.5rem;
+      }
+
+      .contact-form .btn-submit {
+        align-self: stretch;
+        text-align: center;
+      }
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      background-color: var(--color-bg-dark);
+      color: var(--color-text-light);
+      padding: 60px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 48px;
+    }
+
+    /* About blurb column */
+    .footer-brand .footer-logo {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-text-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-brand .footer-logo span {
+      color: var(--color-light);
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      opacity: 0.75;
+      max-width: 280px;
+    }
+
+    /* Quick links column */
+    .footer-links h4,
+    .footer-social h4 {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--color-light);
+      margin-bottom: 1rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-left: 3px solid var(--color-accent);
+      padding-left: 0.6rem;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .footer-links ul a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 6px 12px;
+      border-radius: 20px;
+      background-color: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+      text-decoration: none;
+    }
+
+    .footer-links ul a::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--color-light);
+      opacity: 0.6;
+      flex-shrink: 0;
+      transition: opacity 0.2s, background-color 0.2s;
+    }
+
+    .footer-links ul a:hover {
+      background-color: rgba(82, 183, 136, 0.15);
+      color: var(--color-light);
+      border-color: rgba(82, 183, 136, 0.3);
+    }
+
+    .footer-links ul a:hover::before {
+      opacity: 1;
+      background-color: var(--color-light);
+    }
+
+    /* Social icons column */
+    .footer-social .social-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-social .social-link {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--color-text-light);
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .footer-social .social-link:hover {
+      background-color: var(--color-light);
+      transform: translateY(-3px);
+    }
+
+    /* Copyright bar */
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 18px 0;
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.6;
+    }
+
+    /* ── Tablet: 768px – 1024px polish ── */
+    @media (max-width: 1024px) {
+      :root {
+        --section-pad-v: 60px;
+      }
+
+      .contact-layout {
+        gap: 2rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --section-pad-v: 48px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding-bottom: 36px;
+      }
+
+      .footer-brand p {
+        max-width: 100%;
+      }
+    }
+  
+  /* ── Admin Panel Overlay ── */
+  #adminOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 2000;
+    overflow-y: auto;
+    padding: 24px 16px;
+  }
+  #adminOverlay.open { display: block; }
+  .admin-panel {
+    background: #f0f4f0;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+  }
+  .admin-header {
+    background: #1b4332;
+    color: #fff;
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .admin-header h2 { font-size: 1.1rem; font-weight: 700; }
+  .admin-header h2 span { color: #52b788; }
+  .admin-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  .admin-close:hover { opacity: 1; }
+  .admin-body { padding: 1.5rem 2rem 2rem; }
+  .admin-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .admin-tab-btn {
+    padding: 8px 22px;
+    border: 2px solid #2d6a4f;
+    border-radius: 6px;
+    background: transparent;
+    color: #2d6a4f;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .admin-tab-btn.active, .admin-tab-btn:hover { background: #2d6a4f; color: #fff; }
+  .admin-tab-panel { display: none; }
+  .admin-tab-panel.active { display: block; }
+  .admin-stats { display: flex; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .admin-stat {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+    flex: 1 1 140px;
+  }
+  .admin-stat .alabel { font-size: 0.75rem; color: #6c757d; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem; }
+  .admin-stat .avalue { font-size: 1.75rem; font-weight: 700; color: #2d6a4f; }
+  .admin-toolbar { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; }
+  .admin-toolbar input {
+    padding: 7px 12px;
+    border: 1.5px solid #c8d8c8;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    width: 220px;
+    outline: none;
+  }
+  .admin-toolbar input:focus { border-color: #2d6a4f; }
+  .btn-arefresh {
+    padding: 7px 16px; background: #2d6a4f; color: #fff; border: none;
+    border-radius: 6px; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+  }
+  .btn-aexport {
+    margin-left: auto; padding: 7px 18px; background: #f77f00; color: #fff; border: none;
+    border-radius: 6px; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+  }
+  .admin-table-wrap {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+    overflow-x: auto;
+  }
+  .admin-table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  .admin-table-wrap thead { background: #1b4332; color: #fff; }
+  .admin-table-wrap thead th { padding: 10px 14px; text-align: left; font-weight: 600; white-space: nowrap; }
+  .admin-table-wrap tbody tr:nth-child(even) { background: #f8fbf8; }
+  .admin-table-wrap tbody tr:hover { background: #e8f5ee; }
+  .admin-table-wrap tbody td { padding: 10px 14px; border-bottom: 1px solid #e8ede8; white-space: nowrap; }
+  .abadge { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; background: #d8f3e8; color: #2d6a4f; }
+  .aempty { text-align: center; padding: 2.5rem; color: #6c757d; }
+  .aerror { text-align: center; padding: 1.5rem; color: #c0392b; font-size: 0.875rem; }
+  /* Admin trigger in footer */
+  .admin-trigger {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.5);
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    margin-left: 1rem;
+  }
+  .admin-trigger:hover { color: #fff; border-color: rgba(255,255,255,0.5); }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">Green<span>Roots</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#donate" class="nav-cta">Donate ↗</a></li>
+      </ul>
+      <button class="nav-hamburger" id="hamburgerBtn" aria-label="Toggle navigation" aria-expanded="false"
+        aria-controls="mobileNav">
+        ☰
+      </button>
+    </div>
+    <div class="nav-mobile" id="mobileNav" role="navigation" aria-label="Mobile navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#impact">Impact</a>
+      <a href="#contact">Contact</a>
+      <a href="#donate">Donate ↗</a>
+    </div>
+  </nav>
+
+  <!-- Sections will be added in subsequent tasks -->
+  <main>
+    <section id="home">
+      <div class="hero">
+        <div class="hero-content">
+          <h1>Rooted in Community,<br>Growing a Greener Future</h1>
+          <p>GreenRoots Foundation drives environmental change through community-led tree plantation, education, and
+            sustainable waste management initiatives.</p>
+          <div class="hero-actions">
+            <a href="#volunteer" class="btn btn-outline">Join Us</a>
+            <a href="#donate" class="btn btn-primary">Donate</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mission Intro -->
+      <div class="mission-intro">
+        <div class="container">
+          <p>GreenRoots Foundation is dedicated to restoring ecosystems, empowering communities, and building a
+            sustainable future — one tree, one village, one school at a time.</p>
+        </div>
+      </div>
+
+      <!-- Program Highlights -->
+      <div class="program-highlights">
+        <div class="container">
+          <h2>What We Do</h2>
+          <div class="highlights-grid">
+            <div class="highlight-card">
+              <div class="card-icon">🌱</div>
+              <h3>Tree Plantation Drives</h3>
+              <p>Organizing large-scale community planting events to restore local forests.</p>
+            </div>
+            <div class="highlight-card">
+              <div class="card-icon">📣</div>
+              <h3>Community Awareness</h3>
+              <p>Running campaigns that inspire neighborhoods to adopt eco-friendly habits.</p>
+            </div>
+            <div class="highlight-card">
+              <div class="card-icon">🏫</div>
+              <h3>School Education</h3>
+              <p>Bringing environmental curricula and green workshops into classrooms.</p>
+            </div>
+            <div class="highlight-card">
+              <div class="card-icon">♻️</div>
+              <h3>Waste Management</h3>
+              <p>Implementing sustainable waste reduction and recycling initiatives.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="about" aria-labelledby="about-heading">
+      <div class="container">
+
+        <!-- Story / Mission / Vision -->
+        <div class="about-story">
+          <div class="about-story-text">
+            <h2 id="about-heading">Our Story</h2>
+            <p>GreenRoots Foundation was established in 2015 by a group of passionate environmentalists who believed
+              that lasting change begins at the community level. What started as a small tree-plantation drive in a
+              single village has grown into a movement spanning dozens of communities.</p>
+            <p><strong>Mission:</strong> To restore ecosystems, foster environmental awareness, and empower communities
+              to take ownership of their natural surroundings — one tree, one school, one neighborhood at a time.</p>
+            <p><strong>Vision:</strong> A world where every community lives in harmony with nature, and future
+              generations inherit a greener, healthier planet.</p>
+          </div>
+          <div class="about-story-image" aria-hidden="true">🌳</div>
+        </div>
+
+        <!-- Core Values -->
+        <div class="about-values">
+          <h2>Our Core Values</h2>
+          <p class="section-subtitle">The principles that guide everything we do</p>
+          <div class="values-grid">
+            <div class="value-card">
+              <div class="value-icon">🤝</div>
+              <h3>Community First</h3>
+              <p>Every initiative is designed with and for the communities we serve.</p>
+            </div>
+            <div class="value-card">
+              <div class="value-icon">🌿</div>
+              <h3>Sustainability</h3>
+              <p>We pursue solutions that protect the planet for generations to come.</p>
+            </div>
+            <div class="value-card">
+              <div class="value-icon">🔬</div>
+              <h3>Evidence-Based</h3>
+              <p>Our programs are grounded in science and measurable environmental impact.</p>
+            </div>
+            <div class="value-card">
+              <div class="value-icon">💡</div>
+              <h3>Education &amp; Awareness</h3>
+              <p>We believe knowledge is the root of all meaningful environmental change.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team -->
+        <div class="about-team">
+          <h2>Meet the Team</h2>
+          <p class="section-subtitle">The people behind our mission</p>
+          <div class="team-grid">
+            <div class="team-card">
+              <div class="team-avatar" aria-hidden="true">👩</div>
+              <h4>Priya Sharma</h4>
+              <p>Executive Director</p>
+            </div>
+            <div class="team-card">
+              <div class="team-avatar" aria-hidden="true">👨</div>
+              <h4>Arjun Mehta</h4>
+              <p>Head of Programs</p>
+            </div>
+            <div class="team-card">
+              <div class="team-avatar" aria-hidden="true">👩</div>
+              <h4>Sunita Rao</h4>
+              <p>Community Outreach Lead</p>
+            </div>
+            <div class="team-card">
+              <div class="team-avatar" aria-hidden="true">👨</div>
+              <h4>Ravi Kulkarni</h4>
+              <p>Environmental Researcher</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section id="programs" aria-labelledby="programs-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="programs-heading">Our Programs</h2>
+          <p>Driving environmental change through focused, community-led initiatives</p>
+        </div>
+        <div class="programs-grid">
+          <div class="program-card">
+            <div class="program-icon" aria-hidden="true">🌱</div>
+            <div class="program-card-body">
+              <h3>Tree Plantation Drives</h3>
+              <p>We organize large-scale community planting events across rural and urban areas, working with local
+                volunteers to restore native forest cover, improve air quality, and strengthen biodiversity in degraded
+                ecosystems.</p>
+            </div>
+          </div>
+          <div class="program-card">
+            <div class="program-icon" aria-hidden="true">📣</div>
+            <div class="program-card-body">
+              <h3>Community Awareness Campaigns</h3>
+              <p>Through workshops, street events, and digital outreach, our campaigns equip neighborhoods with the
+                knowledge and tools to adopt sustainable habits — from reducing single-use plastics to conserving water.
+              </p>
+            </div>
+          </div>
+          <div class="program-card">
+            <div class="program-icon" aria-hidden="true">🏫</div>
+            <div class="program-card-body">
+              <h3>School Environmental Education</h3>
+              <p>Our certified educators bring engaging environmental curricula into schools, inspiring the next
+                generation of eco-champions through hands-on activities, nature walks, and green science projects.</p>
+            </div>
+          </div>
+          <div class="program-card">
+            <div class="program-icon" aria-hidden="true">♻️</div>
+            <div class="program-card-body">
+              <h3>Waste Management Initiatives</h3>
+              <p>We partner with municipalities and community groups to implement practical waste-reduction strategies —
+                including segregation drives, composting programs, and upcycling workshops — to reduce landfill burden.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="impact" aria-labelledby="impact-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="impact-heading">Our Impact</h2>
+          <p>Measurable change, driven by community and commitment</p>
+        </div>
+
+        <!-- Stats bar -->
+        <div class="stats-bar" role="list" aria-label="Impact statistics">
+          <div class="stat-item" role="listitem">
+            <div class="stat-number">10,000+</div>
+            <div class="stat-label">Trees Planted</div>
+          </div>
+          <div class="stat-item" role="listitem">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Communities Reached</div>
+          </div>
+          <div class="stat-item" role="listitem">
+            <div class="stat-number">200+</div>
+            <div class="stat-label">Volunteers</div>
+          </div>
+          <div class="stat-item" role="listitem">
+            <div class="stat-number">30+</div>
+            <div class="stat-label">Events Held</div>
+          </div>
+        </div>
+
+        <!-- Gallery -->
+        <h3 class="gallery-heading">From the Field</h3>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <div class="gallery-placeholder" aria-hidden="true"></div>
+            <div class="gallery-caption">Community Planting Drive — Pune, 2023</div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-placeholder" aria-hidden="true"></div>
+            <div class="gallery-caption">School Green Workshop — Nashik, 2023</div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-placeholder" aria-hidden="true"></div>
+            <div class="gallery-caption">Awareness Campaign — Mumbai, 2022</div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-placeholder" aria-hidden="true"></div>
+            <div class="gallery-caption">Waste Segregation Drive — Aurangabad, 2023</div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-placeholder" aria-hidden="true"></div>
+            <div class="gallery-caption">Mangrove Restoration — Ratnagiri, 2022</div>
+          </div>
+          <div class="gallery-item">
+            <div class="gallery-placeholder" aria-hidden="true"></div>
+            <div class="gallery-caption">Volunteer Summit — Nagpur, 2024</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="donate" aria-labelledby="donate-heading">
+      <div class="container">
+        <h2 id="donate-heading">Support Our Mission</h2>
+        <p class="donate-sub">Your contribution directly funds tree plantations, school programs, and waste management
+          initiatives across communities.</p>
+
+        <div class="donate-layout">
+          <!-- Tiers -->
+          <div class="donate-tiers">
+            <div class="donate-tier" data-amount="25">
+              <div class="tier-amount">$25</div>
+              <h3>Seedling</h3>
+              <p>Plants 5 trees and provides classroom materials for one student.</p>
+            </div>
+            <div class="donate-tier" data-amount="100">
+              <div class="tier-amount">$100</div>
+              <h3>Grove</h3>
+              <p>Funds a community planting drive and sponsors a school workshop.</p>
+            </div>
+            <div class="donate-tier" data-amount="500">
+              <div class="tier-amount">$500</div>
+              <h3>Forest</h3>
+              <p>Sponsors an entire village cleanup and a month of youth education.</p>
+            </div>
+          </div>
+
+          <!-- Donation Form -->
+          <div class="donate-form-wrap">
+            <form class="donate-form" id="donateForm" novalidate>
+              <h3>Make a Donation</h3>
+              <div class="form-group">
+                <label for="donate-name">Full Name</label>
+                <input type="text" id="donate-name" name="name" placeholder="Your full name" required
+                  autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="donate-email">Email Address</label>
+                <input type="email" id="donate-email" name="email" placeholder="you@example.com" required
+                  autocomplete="email" />
+              </div>
+              <div class="form-group">
+                <label for="donate-amount">Donation Amount ($)</label>
+                <input type="number" id="donate-amount" name="amount" placeholder="e.g. 50" min="1" required />
+              </div>
+              <div class="form-group">
+                <label for="donate-message">Message (optional)</label>
+                <textarea id="donate-message" name="message" placeholder="Leave a note with your donation…"></textarea>
+              </div>
+              <button type="submit" class="btn-submit">Donate Now 💚</button>
+            </form>
+
+            <!-- Confirmation card (hidden until submit) -->
+            <div class="donate-confirm" id="donateConfirm" hidden>
+              <div class="confirm-icon">🌳</div>
+              <h3>Thank you, <span id="confirmName"></span>!</h3>
+              <p>Your donation of <strong id="confirmAmount"></strong> has been received. A confirmation will be sent to
+                <strong id="confirmEmail"></strong>.</p>
+              <p class="donate-note">GreenRoots Foundation is a registered non-profit. All donations are tax-deductible.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="donate-note" style="text-align:center; margin-top:2rem;">GreenRoots Foundation is a registered
+          non-profit. All donations are tax-deductible.</p>
+      </div>
+    </section>
+
+    <section id="volunteer" aria-labelledby="volunteer-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="volunteer-heading">Join Our Community</h2>
+          <p>There are many ways to get involved — find the role that fits you</p>
+        </div>
+
+        <div class="volunteer-layout">
+          <!-- Role cards -->
+          <div class="volunteer-grid">
+            <div class="volunteer-role">
+              <div class="role-icon">🌱</div>
+              <h3>Field Volunteer</h3>
+              <p>Join our plantation drives and on-ground clean-up events in your local area.</p>
+            </div>
+            <div class="volunteer-role">
+              <div class="role-icon">🏫</div>
+              <h3>Education Facilitator</h3>
+              <p>Deliver our green curriculum in schools and community centres.</p>
+            </div>
+            <div class="volunteer-role">
+              <div class="role-icon">📣</div>
+              <h3>Awareness Ambassador</h3>
+              <p>Spread the word online and in your neighbourhood to grow our movement.</p>
+            </div>
+          </div>
+
+          <!-- Volunteer Form -->
+          <div class="volunteer-form-wrap">
+            <form class="volunteer-form" id="volunteerForm" novalidate>
+              <h3>Sign Up to Volunteer</h3>
+              <div class="form-group">
+                <label for="vol-name">Full Name</label>
+                <input type="text" id="vol-name" name="name" placeholder="Your full name" required
+                  autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="vol-email">Email Address</label>
+                <input type="email" id="vol-email" name="email" placeholder="you@example.com" required
+                  autocomplete="email" />
+              </div>
+              <div class="form-group">
+                <label for="vol-phone">Phone Number (optional)</label>
+                <input type="tel" id="vol-phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" />
+              </div>
+              <div class="form-group">
+                <label for="vol-role">Preferred Role</label>
+                <select id="vol-role" name="role" required>
+                  <option value="" disabled selected>Select a role…</option>
+                  <option value="Field Volunteer">Field Volunteer</option>
+                  <option value="Education Facilitator">Education Facilitator</option>
+                  <option value="Awareness Ambassador">Awareness Ambassador</option>
+                  <option value="Other">Other / Open to anything</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="vol-availability">Availability</label>
+                <select id="vol-availability" name="availability">
+                  <option value="" disabled selected>Select availability…</option>
+                  <option value="Weekends">Weekends only</option>
+                  <option value="Weekdays">Weekdays only</option>
+                  <option value="Flexible">Flexible</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-submit">Join the Team 🤝</button>
+            </form>
+
+            <!-- Confirmation card -->
+            <div class="volunteer-confirm" id="volunteerConfirm" hidden>
+              <div class="confirm-icon">🤝</div>
+              <h3>Welcome aboard, <span id="volConfirmName"></span>!</h3>
+              <p>You've signed up as a <strong id="volConfirmRole"></strong>. We'll be in touch at <strong
+                  id="volConfirmEmail"></strong> with next steps.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading"></section>
+    <div class="container">
+      <div class="section-header">
+        <h2 id="contact-heading">Contact Us</h2>
+        <p>We'd love to hear from you — reach out to get involved or learn more</p>
+      </div>
+
+      <div class="contact-layout">
+        <!-- Form -->
+        <div class="contact-form-wrap">
+          <h3>Send Us a Message</h3>
+          <form class="contact-form" action="#" method="post" novalidate>
+            <div class="form-group">
+              <label for="contact-name">Full Name</label>
+              <input type="text" id="contact-name" name="name" placeholder="Your full name" required
+                autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Email Address</label>
+              <input type="email" id="contact-email" name="email" placeholder="you@example.com" required
+                autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message"
+                placeholder="Tell us how you'd like to get involved, or ask us anything…" required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Send Message</button>
+          </form>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info-wrap">
+          <h3>Get in Touch</h3>
+          <ul class="contact-details">
+            <li>
+              <span class="detail-icon" aria-hidden="true">📍</span>
+              <span>GreenRoots Foundation, 12 Forest Road, Pune, Maharashtra 411001, India</span>
+            </li>
+            <li>
+              <span class="detail-icon" aria-hidden="true">📞</span>
+              <span>+91 98765 43210</span>
+            </li>
+            <li>
+              <span class="detail-icon" aria-hidden="true">✉️</span>
+              <span>hello@greenrootsfoundation.org</span>
+            </li>
+          </ul>
+
+          <div class="contact-social">
+            <h4>Follow Us</h4>
+            <div class="social-links">
+              <a href="#" class="social-link" aria-label="GreenRoots Foundation on Facebook" target="_blank"
+                rel="noopener noreferrer">f</a>
+              <a href="#" class="social-link" aria-label="GreenRoots Foundation on Twitter" target="_blank"
+                rel="noopener noreferrer">𝕏</a>
+              <a href="#" class="social-link" aria-label="GreenRoots Foundation on Instagram" target="_blank"
+                rel="noopener noreferrer">📷</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+  
+  <!-- Admin Overlay (single URL — no separate page needed) -->
+  <div id="adminOverlay" role="dialog" aria-modal="true" aria-label="Admin Dashboard">
+    <div class="admin-panel">
+      <div class="admin-header">
+        <h2>Green<span>Roots</span> Admin</h2>
+        <button class="admin-close" id="adminClose" aria-label="Close admin panel">&#x2715;</button>
+      </div>
+      <div class="admin-body">
+        <div class="admin-tabs">
+          <button class="admin-tab-btn active" data-atab="aDonors">Donors</button>
+          <button class="admin-tab-btn" data-atab="aVolunteers">Volunteers</button>
+        </div>
+
+        <!-- Donors -->
+        <div id="aDonors" class="admin-tab-panel active">
+          <div class="admin-stats">
+            <div class="admin-stat"><div class="alabel">Total Donors</div><div class="avalue" id="aTotalDonors">-</div></div>
+            <div class="admin-stat"><div class="alabel">Total Raised</div><div class="avalue" id="aTotalRaised">-</div></div>
+            <div class="admin-stat"><div class="alabel">Avg Donation</div><div class="avalue" id="aAvgDonation">-</div></div>
+          </div>
+          <div class="admin-toolbar">
+            <input type="text" id="aDonorSearch" placeholder="Search name or email..." />
+            <button class="btn-arefresh" onclick="adminLoadData()">&#8635; Refresh</button>
+            <button class="btn-aexport" onclick="adminExport('donors')">&#11015; CSV</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Amount</th><th>Message</th><th>Date</th></tr></thead>
+              <tbody id="aDonorsBody"><tr><td colspan="6" class="aempty">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Volunteers -->
+        <div id="aVolunteers" class="admin-tab-panel">
+          <div class="admin-stats">
+            <div class="admin-stat"><div class="alabel">Total Volunteers</div><div class="avalue" id="aTotalVols">-</div></div>
+          </div>
+          <div class="admin-toolbar">
+            <input type="text" id="aVolSearch" placeholder="Search name, email or role..." />
+            <button class="btn-arefresh" onclick="adminLoadData()">&#8635; Refresh</button>
+            <button class="btn-aexport" onclick="adminExport('volunteers')">&#11015; CSV</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Availability</th><th>Date</th></tr></thead>
+              <tbody id="aVolsBody"><tr><td colspan="7" class="aempty">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </main>
+
+  <footer class="site-footer" aria-labelledby="footer-heading">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- About blurb -->
+        <div class="footer-brand">
+          <div class="footer-logo">Green<span>Roots</span></div>
+          <p>GreenRoots Foundation restores ecosystems, empowers communities, and builds a sustainable future — one
+            tree, one village, one school at a time.</p>
+        </div>
+
+        <!-- Quick links -->
+        <nav class="footer-links" aria-label="Footer navigation">
+          <h4 id="footer-heading">Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#impact">Impact</a></li>
+            <li><a href="#donate">Donate</a></li>
+            <li><a href="#volunteer">Volunteer</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Social icons -->
+        <div class="footer-social">
+          <h4>Follow Us</h4>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="GreenRoots Foundation on Facebook" target="_blank"
+              rel="noopener noreferrer">f</a>
+            <a href="#" class="social-link" aria-label="GreenRoots Foundation on Twitter" target="_blank"
+              rel="noopener noreferrer">𝕏</a>
+            <a href="#" class="social-link" aria-label="GreenRoots Foundation on Instagram" target="_blank"
+              rel="noopener noreferrer">📷</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Copyright bar -->
+    <div class="footer-bottom">
+      <div class="container">
+        &copy; 2024 GreenRoots Foundation. All rights reserved.<button class="admin-trigger" id="adminTrigger">Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  // ── Hamburger ──
+  var hamburgerBtn = document.getElementById('hamburgerBtn');
+  var mobileNav = document.getElementById('mobileNav');
+  hamburgerBtn.addEventListener('click', function() {
+    var isOpen = mobileNav.classList.toggle('open');
+    hamburgerBtn.setAttribute('aria-expanded', isOpen);
+    hamburgerBtn.textContent = isOpen ? '&#x2715;' : '&#x2630;';
+  });
+  mobileNav.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', function() {
+      mobileNav.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      hamburgerBtn.textContent = '&#x2630;';
+    });
+  });
+
+  // ── Scroll-spy ──
+  var sections = document.querySelectorAll('main section[id]');
+  var desktopLinks = document.querySelectorAll('#navLinks a:not(.nav-cta)');
+  var mobileLinks = document.querySelectorAll('#mobileNav a:not(:last-child)');
+  var allNavLinks = Array.from(desktopLinks).concat(Array.from(mobileLinks));
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var id = entry.target.getAttribute('id');
+        allNavLinks.forEach(function(link) {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-10% 0px -60% 0px', threshold: 0 });
+  sections.forEach(function(s) { observer.observe(s); });
+
+  // ── Donate tier click ──
+  document.querySelectorAll('.donate-tier').forEach(function(tier) {
+    tier.addEventListener('click', function() {
+      document.querySelectorAll('.donate-tier').forEach(function(t){ t.classList.remove('selected'); });
+      tier.classList.add('selected');
+      document.getElementById('donate-amount').value = tier.dataset.amount;
+    });
+  });
+
+  // ── Donate form ──
+  var donateForm = document.getElementById('donateForm');
+  var donateConfirm = document.getElementById('donateConfirm');
+  donateForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var name = document.getElementById('donate-name').value.trim();
+    var email = document.getElementById('donate-email').value.trim();
+    var amount = document.getElementById('donate-amount').value.trim();
+    var message = document.getElementById('donate-message').value.trim();
+    if (!name || !email || !amount) return;
+    fetch('/api/donate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, email: email, amount: amount, message: message })
+    }).catch(function(){});
+    document.getElementById('confirmName').textContent = name;
+    document.getElementById('confirmEmail').textContent = email;
+    document.getElementById('confirmAmount').textContent = '$' + parseFloat(amount).toFixed(2);
+    donateForm.hidden = true;
+    donateConfirm.hidden = false;
+  });
+
+  // ── Volunteer form ──
+  var volunteerForm = document.getElementById('volunteerForm');
+  var volunteerConfirm = document.getElementById('volunteerConfirm');
+  volunteerForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var name = document.getElementById('vol-name').value.trim();
+    var email = document.getElementById('vol-email').value.trim();
+    var phone = document.getElementById('vol-phone').value.trim();
+    var role = document.getElementById('vol-role').value;
+    var availability = document.getElementById('vol-availability').value;
+    if (!name || !email || !role) return;
+    fetch('/api/volunteer', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, email: email, phone: phone, role: role, availability: availability })
+    }).catch(function(){});
+    document.getElementById('volConfirmName').textContent = name;
+    document.getElementById('volConfirmEmail').textContent = email;
+    document.getElementById('volConfirmRole').textContent = role;
+    volunteerForm.hidden = true;
+    volunteerConfirm.hidden = false;
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var allDonors = [];
+  var allVols = [];
+
+  function aEsc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function aDollar(n) { return '$' + Number(n).toFixed(2); }
+  function aDate(iso) { try { return new Date(iso).toLocaleString(); } catch(e) { return iso; } }
+
+  function renderDonors(data) {
+    var body = document.getElementById('aDonorsBody');
+    if (!data || !data.length) {
+      body.innerHTML = '<tr><td colspan="6" class="aempty">No donations yet.</td></tr>'; return;
+    }
+    var rows = '';
+    for (var i = 0; i < data.length; i++) {
+      var d = data[i];
+      rows += '<tr><td>' + (i+1) + '</td><td>' + aEsc(d.name) + '</td><td>' + aEsc(d.email) +
+        '</td><td><span class="abadge">' + aDollar(d.amount) + '</span></td><td>' +
+        (aEsc(d.message) || '<span style="color:#aaa">-</span>') + '</td><td>' + aDate(d.createdAt) + '</td></tr>';
+    }
+    body.innerHTML = rows;
+    var total = data.reduce(function(s,d){ return s + Number(d.amount); }, 0);
+    document.getElementById('aTotalDonors').textContent = data.length;
+    document.getElementById('aTotalRaised').textContent = aDollar(total);
+    document.getElementById('aAvgDonation').textContent = data.length ? aDollar(total/data.length) : '$0.00';
+  }
+
+  function renderVols(data) {
+    var body = document.getElementById('aVolsBody');
+    if (!data || !data.length) {
+      body.innerHTML = '<tr><td colspan="7" class="aempty">No volunteers yet.</td></tr>'; return;
+    }
+    var rows = '';
+    for (var i = 0; i < data.length; i++) {
+      var v = data[i];
+      rows += '<tr><td>' + (i+1) + '</td><td>' + aEsc(v.name) + '</td><td>' + aEsc(v.email) +
+        '</td><td>' + (aEsc(v.phone)||'<span style="color:#aaa">-</span>') +
+        '</td><td><span class="abadge">' + aEsc(v.role) + '</span></td><td>' +
+        (aEsc(v.availability)||'<span style="color:#aaa">-</span>') + '</td><td>' + aDate(v.createdAt) + '</td></tr>';
+    }
+    body.innerHTML = rows;
+    document.getElementById('aTotalVols').textContent = data.length;
+  }
+
+  window.adminLoadData = function() {
+    fetch('/api/donors').then(function(r){return r.json();}).then(function(d){
+      allDonors = d; renderDonors(d);
+    }).catch(function(){
+      document.getElementById('aDonorsBody').innerHTML =
+        '<tr><td colspan="6" class="aerror">Server not running. Start with: npm start</td></tr>';
+    });
+    fetch('/api/volunteers').then(function(r){return r.json();}).then(function(v){
+      allVols = v; renderVols(v);
+    }).catch(function(){
+      document.getElementById('aVolsBody').innerHTML =
+        '<tr><td colspan="7" class="aerror">Server not running. Start with: npm start</td></tr>';
+    });
+  };
+
+  window.adminExport = function(type) {
+    var data = type === 'donors' ? allDonors : allVols;
+    if (!data.length) { alert('No data to export.'); return; }
+    var headers = type === 'donors'
+      ? ['ID','Name','Email','Amount','Message','Date']
+      : ['ID','Name','Email','Phone','Role','Availability','Date'];
+    var rows = data.map(function(d) {
+      var vals = type === 'donors'
+        ? [d.id,d.name,d.email,d.amount,d.message,d.createdAt]
+        : [d.id,d.name,d.email,d.phone,d.role,d.availability,d.createdAt];
+      return vals.map(function(v){ return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'; }).join(',');
+    });
+    var csv = [headers.map(function(h){return '"'+h+'"';}).join(',')].concat(rows).join('\n');
+    var blob = new Blob([csv], {type:'text/csv'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = type + '.csv'; a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  // Open / close
+  document.getElementById('adminTrigger').addEventListener('click', function() {
+    document.getElementById('adminOverlay').classList.add('open');
+    adminLoadData();
+  });
+  document.getElementById('adminClose').addEventListener('click', function() {
+    document.getElementById('adminOverlay').classList.remove('open');
+  });
+  document.getElementById('adminOverlay').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('open');
+  });
+
+  // Tabs
+  document.querySelectorAll('.admin-tab-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.admin-tab-btn').forEach(function(b){ b.classList.remove('active'); });
+      document.querySelectorAll('.admin-tab-panel').forEach(function(p){ p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.atab).classList.add('active');
+    });
+  });
+
+  // Search
+  document.getElementById('aDonorSearch').addEventListener('input', function(e) {
+    var q = e.target.value.toLowerCase();
+    renderDonors(allDonors.filter(function(d){
+      return d.name.toLowerCase().indexOf(q) > -1 || d.email.toLowerCase().indexOf(q) > -1;
+    }));
+  });
+  document.getElementById('aVolSearch').addEventListener('input', function(e) {
+    var q = e.target.value.toLowerCase();
+    renderVols(allVols.filter(function(v){
+      return v.name.toLowerCase().indexOf(q) > -1 ||
+             v.email.toLowerCase().indexOf(q) > -1 ||
+             v.role.toLowerCase().indexOf(q) > -1;
+    }));
+  });
+})();
+</script>
+
+</body>
+</html>

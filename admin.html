@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenRoots Admin</title>
+  <style>
+    :root {
+      --green-dark: #1b4332;
+      --green: #2d6a4f;
+      --green-light: #52b788;
+      --accent: #f77f00;
+      --bg: #f0f4f0;
+      --white: #ffffff;
+      --text: #212529;
+      --muted: #6c757d;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 15px; }
+    header {
+      background: var(--green-dark); color: #fff; padding: 0 2rem;
+      height: 60px; display: flex; align-items: center; justify-content: space-between;
+    }
+    header h1 { font-size: 1.2rem; font-weight: 700; }
+    header h1 span { color: var(--green-light); }
+    header a { color: var(--green-light); font-size: 0.875rem; text-decoration: none; }
+    header a:hover { text-decoration: underline; }
+    main { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; }
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .tab-btn {
+      padding: 10px 24px; border: 2px solid var(--green); border-radius: 6px;
+      background: transparent; color: var(--green); font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover { background: var(--green); color: #fff; }
+    .stats-row { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .stat-card {
+      background: var(--white); border-radius: 10px; padding: 1.25rem 1.75rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07); flex: 1 1 160px;
+    }
+    .stat-card .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.35rem; }
+    .stat-card .value { font-size: 2rem; font-weight: 700; color: var(--green); }
+    .toolbar { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
+    .toolbar input {
+      padding: 8px 14px; border: 1.5px solid #c8d8c8; border-radius: 6px;
+      font-size: 0.9rem; width: 240px; outline: none;
+    }
+    .toolbar input:focus { border-color: var(--green); }
+    .btn-refresh {
+      padding: 8px 18px; background: var(--green); color: #fff; border: none;
+      border-radius: 6px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-refresh:hover { background: #1e5036; }
+    .btn-export {
+      margin-left: auto; padding: 8px 20px; background: var(--accent); color: #fff; border: none;
+      border-radius: 6px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-export:hover { background: #e06f00; }
+    .table-wrap { background: var(--white); border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    thead { background: var(--green-dark); color: #fff; }
+    thead th { padding: 12px 16px; text-align: left; font-weight: 600; white-space: nowrap; }
+    tbody tr:nth-child(even) { background: #f8fbf8; }
+    tbody tr:hover { background: #e8f5ee; }
+    tbody td { padding: 11px 16px; border-bottom: 1px solid #e8ede8; white-space: nowrap; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; background: #d8f3e8; color: var(--green); }
+    .empty { text-align: center; padding: 3rem; color: var(--muted); font-size: 0.95rem; }
+    .error-msg { text-align: center; padding: 2rem; color: #c0392b; font-size: 0.95rem; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Green<span>Roots</span> Admin</h1>
+  <a href="/">&#8592; Back to site</a>
+</header>
+
+<main>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="donors">&#128154; Donors</button>
+    <button class="tab-btn" data-tab="volunteers">&#129309; Volunteers</button>
+  </div>
+
+  <div id="donors" class="tab-panel active">
+    <div class="stats-row">
+      <div class="stat-card"><div class="label">Total Donors</div><div class="value" id="totalDonors">...</div></div>
+      <div class="stat-card"><div class="label">Total Raised</div><div class="value" id="totalRaised">...</div></div>
+      <div class="stat-card"><div class="label">Avg Donation</div><div class="value" id="avgDonation">...</div></div>
+    </div>
+    <div class="toolbar">
+      <input type="text" id="donorSearch" placeholder="Search name or email..." />
+      <button class="btn-refresh" onclick="loadData()">&#8635; Refresh</button>
+      <button class="btn-export" onclick="exportCSV('donors')">&#11015; Export CSV</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Amount</th><th>Message</th><th>Date</th></tr></thead>
+        <tbody id="donorsBody"><tr><td colspan="6" class="empty">Loading...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="volunteers" class="tab-panel">
+    <div class="stats-row">
+      <div class="stat-card"><div class="label">Total Volunteers</div><div class="value" id="totalVolunteers">...</div></div>
+    </div>
+    <div class="toolbar">
+      <input type="text" id="volunteerSearch" placeholder="Search name, email or role..." />
+      <button class="btn-refresh" onclick="loadData()">&#8635; Refresh</button>
+      <button class="btn-export" onclick="exportCSV('volunteers')">&#11015; Export CSV</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Availability</th><th>Date</th></tr></thead>
+        <tbody id="volunteersBody"><tr><td colspan="7" class="empty">Loading...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  var allDonors = [];
+  var allVolunteers = [];
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function formatDate(iso) {
+    try { return new Date(iso).toLocaleString(); } catch (e) { return iso; }
+  }
+
+  function dollar(n) {
+    return '$' + Number(n).toFixed(2);
+  }
+
+  function renderDonors(data) {
+    var body = document.getElementById('donorsBody');
+    if (!data || !data.length) {
+      body.innerHTML = '<tr><td colspan="6" class="empty">No donations yet.</td></tr>';
+      return;
+    }
+    var rows = '';
+    for (var i = 0; i < data.length; i++) {
+      var d = data[i];
+      var msg = esc(d.message) || '<span style="color:#aaa">—</span>';
+      rows += '<tr>' +
+        '<td>' + (i + 1) + '</td>' +
+        '<td>' + esc(d.name) + '</td>' +
+        '<td>' + esc(d.email) + '</td>' +
+        '<td><span class="badge">' + dollar(d.amount) + '</span></td>' +
+        '<td>' + msg + '</td>' +
+        '<td>' + formatDate(d.createdAt) + '</td>' +
+        '</tr>';
+    }
+    body.innerHTML = rows;
+  }
+
+  function updateDonorStats(data) {
+    var total = 0;
+    for (var i = 0; i < data.length; i++) total += Number(data[i].amount);
+    document.getElementById('totalDonors').textContent = data.length;
+    document.getElementById('totalRaised').textContent = dollar(total);
+    document.getElementById('avgDonation').textContent = data.length ? dollar(total / data.length) : '$0.00';
+  }
+
+  function renderVolunteers(data) {
+    var body = document.getElementById('volunteersBody');
+    if (!data || !data.length) {
+      body.innerHTML = '<tr><td colspan="7" class="empty">No volunteers yet.</td></tr>';
+      return;
+    }
+    var rows = '';
+    for (var i = 0; i < data.length; i++) {
+      var v = data[i];
+      rows += '<tr>' +
+        '<td>' + (i + 1) + '</td>' +
+        '<td>' + esc(v.name) + '</td>' +
+        '<td>' + esc(v.email) + '</td>' +
+        '<td>' + (esc(v.phone) || '<span style="color:#aaa">—</span>') + '</td>' +
+        '<td><span class="badge">' + esc(v.role) + '</span></td>' +
+        '<td>' + (esc(v.availability) || '<span style="color:#aaa">—</span>') + '</td>' +
+        '<td>' + formatDate(v.createdAt) + '</td>' +
+        '</tr>';
+    }
+    body.innerHTML = rows;
+    document.getElementById('totalVolunteers').textContent = data.length;
+  }
+
+  window.loadData = function () {
+    fetch('/api/donors')
+      .then(function (r) { return r.json(); })
+      .then(function (donors) {
+        allDonors = donors;
+        renderDonors(donors);
+        updateDonorStats(donors);
+      })
+      .catch(function (err) {
+        document.getElementById('donorsBody').innerHTML =
+          '<tr><td colspan="6" class="error-msg">Could not load data. Make sure the server is running at http://localhost:3000</td></tr>';
+      });
+
+    fetch('/api/volunteers')
+      .then(function (r) { return r.json(); })
+      .then(function (volunteers) {
+        allVolunteers = volunteers;
+        renderVolunteers(volunteers);
+      })
+      .catch(function (err) {
+        document.getElementById('volunteersBody').innerHTML =
+          '<tr><td colspan="7" class="error-msg">Could not load data. Make sure the server is running at http://localhost:3000</td></tr>';
+      });
+  };
+
+  document.getElementById('donorSearch').addEventListener('input', function (e) {
+    var q = e.target.value.toLowerCase();
+    renderDonors(allDonors.filter(function (d) {
+      return d.name.toLowerCase().indexOf(q) > -1 || d.email.toLowerCase().indexOf(q) > -1;
+    }));
+  });
+
+  document.getElementById('volunteerSearch').addEventListener('input', function (e) {
+    var q = e.target.value.toLowerCase();
+    renderVolunteers(allVolunteers.filter(function (v) {
+      return v.name.toLowerCase().indexOf(q) > -1 ||
+        v.email.toLowerCase().indexOf(q) > -1 ||
+        v.role.toLowerCase().indexOf(q) > -1;
+    }));
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+      document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  window.exportCSV = function (type) {
+    var data = type === 'donors' ? allDonors : allVolunteers;
+    if (!data.length) { alert('No data to export.'); return; }
+    var headers = type === 'donors'
+      ? ['ID', 'Name', 'Email', 'Amount', 'Message', 'Date']
+      : ['ID', 'Name', 'Email', 'Phone', 'Role', 'Availability', 'Date'];
+    var rows = data.map(function (d) {
+      var vals = type === 'donors'
+        ? [d.id, d.name, d.email, d.amount, d.message, d.createdAt]
+        : [d.id, d.name, d.email, d.phone, d.role, d.availability, d.createdAt];
+      return vals.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(',');
+    });
+    var csv = [headers.map(function(h){return '"'+h+'"';}).join(',')].concat(rows).join('\n');
+    var blob = new Blob([csv], { type: 'text/csv' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = type + '.csv'; a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  // Auto-load on page open
+  loadData();
+})();
+</script>
+
+</body>
+</html>

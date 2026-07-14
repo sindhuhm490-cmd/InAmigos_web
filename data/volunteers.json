@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1784019736967,
+    "name": "Riya Patel",
+    "email": "riya@example.com",
+    "phone": "9876543210",
+    "role": "Field Volunteer",
+    "availability": "Weekends",
+    "createdAt": "2026-07-14T09:02:16.967Z"
+  },
+  {
+    "id": 1784020212853,
+    "name": "sindhu",
+    "email": "suprithns@gmail.com",
+    "phone": "",
+    "role": "Awareness Ambassador",
+    "availability": "Weekdays",
+    "createdAt": "2026-07-14T09:10:12.853Z"
+  }
+]
